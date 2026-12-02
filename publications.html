@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Publications · Information Security &amp; Digital IC Testing Research Group</title>
+<meta name="description" content="Publications of the Information Security and Digital IC Testing Research Group, Portland State University.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav"></header>
+<main id="main">
+  <div class="wrap page-head" style="padding-bottom:24px">
+    <h1 class="title-1">Publications</h1>
+    <p class="lede">Journal articles, conference papers and preprints by Dr. Acken and the group. Books are on <a href="books.html">their own page</a>.</p>
+  </div>
+  <div class="wrap">
+    <div class="toolbar" role="search">
+      <label class="search"><span class="sr" style="position:absolute;left:-999px">Search publications</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search titles, authors, venues" autocomplete="off"></label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by research area"></div>
+      <span class="result-count" id="count" aria-live="polite"></span>
+    </div>
+    <div id="list"></div>
+    <p class="muted small" style="padding:40px 0 64px">Source: <a href="https://openalex.org/A5060918291">OpenAlex</a>, retrieved November 2026. Book chapters are listed with their books. Citation counts are OpenAlex’s and change over time.</p>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/pubs.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+let topic = TOPICS[params.get('topic')] ? params.get('topic') : 'all';
+const q = document.getElementById('q');
+q.value = params.get('q') || '';
+
+function chips() {
+  const keys = ['all', ...Object.keys(TOPICS)];
+  document.getElementById('chips').innerHTML = keys.map(k => {
+    const n = k === 'all' ? PUBS.length : PUBS.filter(p => p.k === k).length;
+    return `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === topic}">${k === 'all' ? 'All' : TOPICS[k].short}<span class="n">${n}</span></button>`;
+  }).join('');
+}
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const rows = PUBS.filter(p => (topic === 'all' || p.k === topic) &&
+    (!term || (p.t + ' ' + p.a.join(' ') + ' ' + p.v + ' ' + p.y).toLowerCase().includes(term)));
+  document.getElementById('count').textContent = `${rows.length} of ${PUBS.length} papers`;
+  if (!rows.length) { document.getElementById('list').innerHTML = `<p class="empty">No papers match “${esc(q.value)}”. Try a shorter term or choose All.</p>`; return; }
+  const by = {}; rows.forEach(p => (by[p.y] = by[p.y] || []).push(p));
+  document.getElementById('list').innerHTML = Object.keys(by).sort((a, b) => b - a).map(y =>
+    `<section class="year-group"><h3>${y}</h3><ul class="pub-list">${by[y].map(p => renderPub(p, { hideYear: true })).join('')}</ul></section>`).join('');
+  const u = new URL(location); topic === 'all' ? u.searchParams.delete('topic') : u.searchParams.set('topic', topic);
+  term ? u.searchParams.set('q', q.value.trim()) : u.searchParams.delete('q'); history.replaceState(null, '', u);
+}
+document.getElementById('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return; topic = b.dataset.k; chips(); render();
+});
+q.addEventListener('input', render);
+chips(); render();
+</script>
+</body>
+</html>

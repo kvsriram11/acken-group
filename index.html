@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Information Security &amp; Digital IC Testing Research Group · Portland State University</title>
+<meta name="description" content="Information Security and Digital IC Testing Research Group, Electrical and Computer Engineering, Portland State University. Directed by Dr. John M. Acken.">
+<meta name="theme-color" content="#5F810E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav"></header>
+
+<main id="main">
+  <section class="section">
+    <div class="wrap intro">
+      <div>
+        <h1 class="title-1">Welcome</h1>
+        <p class="lede" style="margin-top:14px">The Information Security and Digital IC Testing Research Group at Portland State University studies the hardware that security depends on: how integrated circuits keep secrets, how they are attacked, and how we prove they work.</p>
+        <p>The group builds on more than four decades of work in digital system testing and VLSI design. Current research covers power side-channel analysis, physically unclonable functions, testing of memristor circuits, trust models for the energy grid, and security for cloud and edge systems.</p>
+        <p>Members include PhD, master’s (thesis and non-thesis) and undergraduate students. The group meets every Wednesday for <a href="research-night.html">Research Night</a>, where members present papers they have studied or written.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="research.html">Our Research</a>
+          <a class="btn btn-plain" href="join.html">Join the Group</a>
+        </div>
+      </div>
+
+      <aside class="glance" aria-labelledby="glance-h">
+        <h2 id="glance-h">At a Glance</h2>
+        <dl>
+          <div><dt>Director</dt><dd><a href="people.html">Dr. John M. Acken</a><br><span class="muted small">Adjunct Research Professor, ECE</span></dd></div>
+          <div><dt>Office</dt><dd>FAB 20-03, Fourth Avenue Building<br><span class="muted small">Office hours Tuesday 3–5 pm</span></dd></div>
+          <div><dt>Research Night</dt><dd>Every Wednesday<br><span class="muted small">Next: <span id="next-rn">—</span></span></dd></div>
+          <div><dt>Contact</dt><dd><a href="mailto:john.acken@pdx.edu">john.acken@pdx.edu</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 class="title-2">Current Research Tracks</h2><p class="muted">The tracks change as students and collaborators bring new questions.</p></div>
+        <a class="link-more" href="research.html">Research details</a>
+      </div>
+      <ul class="tracks" id="areas"></ul>
+      <p class="open-note"><b>Have an idea that is not listed?</b> Dr. Acken is always interested in new projects. Bring a question to <a href="join.html">office hours</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 class="title-2">Recent Publications</h2></div>
+        <a class="link-more" href="publications.html">All publications</a>
+      </div>
+      <ul class="pub-list" id="recent"></ul>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2 class="title-2">Books</h2><p class="muted">Textbooks co-authored by Dr. Acken.</p></div>
+        <a class="link-more" href="books.html">About the books</a>
+      </div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/pubs.js"></script>
+<script>
+const AREAS = [
+  ['hwsec', 'Power side-channel analysis, physically unclonable functions, and hardware features that support security.'],
+  ['test', 'Fault models, IDDQ and bridging-fault diagnosis, and test methods for memristor crossbars.'],
+  ['mem', 'Crossbar architectures, volistor logic and in-memory computing, demonstrated with SHA-3.'],
+  ['trust', 'Trust models for the Energy Grid of Things, intrusion-detection latency, and secure sensor networks.'],
+  ['cloud', 'Security and trust metrics for cloud and edge computing, and workload characterization.'],
+  ['sensors', 'Low-power networked sensors for air quality, nitrous oxide and carbon sequestration.'],
+];
+document.getElementById('areas').innerHTML = AREAS.map(([k, d]) =>
+  `<li><a href="research.html#${k}">${TOPICS[k].label}</a><p>${d}</p></li>`).join('');
+
+document.getElementById('next-rn').textContent = fmtDate(nextWednesdays(1)[0], { weekday: 'long', month: 'long', day: 'numeric' });
+
+document.getElementById('recent').innerHTML = PUBS.slice(0, 5).map(p => renderPub(p)).join('');
+
+document.getElementById('shelf').innerHTML = BOOKS.map(b =>
+  `<a href="books.html#${b.id}">${cover(b)}<p>${esc(b.title)}<span>${b.pub.split(' · ')[0]}, ${b.year}</span></p></a>`).join('');
+</script>
+</body>
+</html>

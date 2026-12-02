@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Research Night · Information Security &amp; Digital IC Testing Research Group</title>
+<meta name="description" content="Research Night: the group's weekly Wednesday presentation series.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav"></header>
+<main id="main">
+  <div class="wrap page-head">
+    <h1 class="title-1">Research Night</h1>
+    <p class="lede">The group’s weekly meeting, held every Wednesday. One member presents and the group discusses the work, much as a reviewer would.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="rn-hero">
+      <div>
+        <p class="eyebrow">Next session</p>
+        <h2 class="title-2" id="rn-day">Wednesday</h2>
+        <p class="muted" style="margin:12px 0 0">Time and room announced to the group · presenter slot open</p>
+      </div>
+      <div class="rn-date" aria-hidden="true"><div class="m" id="rn-m"></div><div class="d" id="rn-d">—</div></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><h2 class="title-2">What Members Present</h2><p class="muted">Any of these makes a good Wednesday.</p></div></div>
+      <div class="grid grid-2">
+        <div class="card"><h3 class="title-3">A paper you studied</h3><p>Walk the group through someone else’s work: the problem, the method, what holds up, and what you would test next.</p></div>
+        <div class="card"><h3 class="title-3">A paper you wrote</h3><p>Drafts, submissions in review, and accepted papers. Early drafts get the most useful feedback.</p></div>
+        <div class="card"><h3 class="title-3">A conference or defense rehearsal</h3><p>Run the talk at full length so the group can time it and ask the hard questions first.</p></div>
+        <div class="card"><h3 class="title-3">Anything relevant</h3><p>A tool, a standard, an attack in the news, a new device technology — if it matters to hardware security or test, it belongs here.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap grid grid-2" style="gap:clamp(32px,6vw,72px);align-items:start">
+      <div>
+        <h2 class="title-2">Upcoming Sessions</h2>
+        <p class="muted" style="margin:10px 0 24px">Open slots go to whoever claims them first.</p>
+        <table class="sched">
+          <thead><tr><th scope="col">Date</th><th scope="col">Presenter</th><th scope="col" class="hide-sm">Format</th></tr></thead>
+          <tbody id="sched"></tbody>
+        </table>
+      </div>
+      <div>
+        <h2 class="title-2">How to Sign Up</h2>
+        <p class="muted" style="margin:10px 0 24px">A suggested process.</p>
+        <ol class="steps">
+          <li><div><b>Pick an open Wednesday.</b><div class="muted small">Tell Dr. Acken or post in the group channel.</div></div></li>
+          <li><div><b>Share the paper or abstract early.</b><div class="muted small">A few days ahead lets others read it first.</div></div></li>
+          <li><div><b>Present, then take questions.</b><div class="muted small">Leave time for discussion; that is the point.</div></div></li>
+          <li><div><b>Add your slides to the archive.</b><div class="muted small">So next year’s students can find them.</div></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><div><h2 class="title-2">Past Talks</h2></div></div>
+      <div class="card" style="text-align:center;padding:48px 28px;align-items:center">
+        <h3 class="title-3">The archive starts with the next talk.</h3>
+        <p style="max-width:48ch">Each Research Night will be listed here with its presenter, topic and slides.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+const ws = nextWednesdays(6), first = ws[0];
+document.getElementById('rn-day').textContent = fmtDate(first, { weekday: 'long', month: 'long', day: 'numeric' });
+document.getElementById('rn-d').textContent = first.getDate();
+document.getElementById('rn-m').textContent = fmtDate(first, { month: 'short' }).toUpperCase();
+document.getElementById('sched').innerHTML = ws.map(d =>
+  `<tr><td>${fmtDate(d, { weekday: 'short', month: 'short', day: 'numeric' })}</td><td class="slot-open">Open slot</td><td class="hide-sm slot-open">—</td></tr>`).join('');
+</script>
+</body>
+</html>

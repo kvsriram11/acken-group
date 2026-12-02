@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Books · Information Security &amp; Digital IC Testing Research Group</title>
+<meta name="description" content="Books co-authored by Dr. John M. Acken on cloud computing security, machine learning with security, and engineering management.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="nav"></header>
+<main id="main">
+  <div class="wrap page-head">
+    <h1 class="title-1">Books</h1>
+    <p class="lede">Textbooks co-authored by Dr. Acken on cloud computing, security, machine learning and engineering management.</p>
+  </div>
+  <div class="wrap" id="books" style="padding-bottom:88px"></div>
+</main>
+<footer id="footer"></footer>
+<script src="assets/site.js"></script>
+<script>
+document.getElementById('books').innerHTML = BOOKS.map(b => `
+  <article class="book" id="${b.id}" aria-labelledby="t-${b.id}">
+    ${cover(b)}
+    <div>
+      <p class="eyebrow">${b.pub} · ${b.year}</p>
+      <h2 class="title-2" id="t-${b.id}">${esc(b.title)}</h2>
+      <p class="muted" style="font-size:1.125rem;margin:6px 0 16px">${esc(b.sub)}</p>
+      <p class="small muted">${esc(b.authors)}</p>
+      <p style="max-width:62ch">${esc(b.blurb)}</p>
+      <div class="hero-actions" style="margin-top:8px"><a class="btn btn-plain" href="${b.doi}">View at publisher</a></div>
+      ${b.toc ? `<details class="more" style="margin-top:12px"><summary>${b.toc.length} chapters</summary><ol class="toc">${b.toc.map(c => `<li>${esc(c)}</li>`).join('')}</ol></details>` : ''}
+    </div>
+  </article>`).join('');
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>
